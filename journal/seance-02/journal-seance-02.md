@@ -32,8 +32,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 14:05| 1 | Complété schema.sql,inc/db.php, init.php , exécuté php init.php deux fois |Ne pas savoir quelles constantes PDO mettre dans les trous de inc/db.php | Je fais la recherche et je fais PDO::ERRMODE_EXCEPTION (erreurs explicites) et PDO::FETCH_ASSOC (tableaux associatifs)|
-| | 2 |Transformé liste.php pour lire les équipements depuis SQLite avec PDO | Affichage propre lorsque la liste est vide | Ajout d'une condition empty() dans tbody
-| | 3 | | | |
+| 14:55| 2 |Transformé liste.php pour lire les équipements depuis SQLite avec PDO | Affichage propre lorsque la liste est vide | Ajout d'une condition empty() dans tbody
+|18:05 | 3 |Réalisation des exigences du cahier des charges sur formulaire.php et tests | Échec de l'insertion à cause de date_retour (:date_retour dans $sqlInsert au lieu de date_retour_prevue)| Modification de :date_retour en :date_retour_prevue|
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -57,7 +57,7 @@ Le fichier .sqlite n'est pas versionné car c'est une base locale générée à 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : À l'actualisation (F5) après l'enregistrement, le navigateur recharge simplement liste.php sans renvoyer le formulaire ni créer de doublon dans prets.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -73,12 +73,12 @@ Le fichier .sqlite n'est pas versionné car c'est une base locale générée à 
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide |Message d'alerte: Le nom de l'emprunteur est obligatoire.L'adresse e-mail n'est pas valide.Les deux dates sont obligatoires. | oui|
+| E-mail invalide | Alerte navigateur sur le type d'e-mail(par exemple: rakoto@)| oui|
+| Retour antérieur à la sortie | Message d'alerte: "La date de retour prévue ne peut pas être antérieure à la date de sortie" |oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié |Redirection vers liste.php, RP-003 passé à Prêté (badge jaune) | oui|
+| Actualisation (F5) après enregistrement | le navigateur recharge simplement liste.php (requête GET) sans renvoyer le formulaire ni créer de doublon dans prets|oui |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Message d'alerte: "L'équipement sélectionné n'est pas disponible"| oui |
 
 ---
 
@@ -136,7 +136,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Impossible d'enregistrer le prêt pour le moment| Incohérence entre date_retour dans $sqlInsert et :date_retour_prevue /|Remplacer :date_retour par date_retour_prevue dans INSERT | Vérifier les noms de colonnes dans schema.sql avant d'écrire les requêtes préparées|
 
 ---
 
