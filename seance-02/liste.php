@@ -47,25 +47,25 @@
             <td>VP-001</td>
             <td>Vidéo Projecteur</td>
             <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a href="detail.html?ref=VP-001" class="btn btn-sm btn-primary">Voir</a></td>
+            <td><a href="detail.php?ref=VP-001" class="btn btn-sm btn-primary">Voir</a></td>
           </tr>
           <tr>
             <td>VP-002</td>
             <td>Ordinateur portable</td>
             <td><span class="badge text-bg-warning">Prêté</span></td>
-            <td><a href="detail.html?ref=VP-002" class="btn btn-sm btn-primary">Voir</a></td>
+            <td><a href="detail.php?ref=VP-002" class="btn btn-sm btn-primary">Voir</a></td>
           </tr>
           <tr>
             <td>VP-003</td>
             <td>Caméra HD</td>
             <td><span class="badge text-bg-danger">En panne</span></td>
-            <td><a href="detail.html?ref=VP-003" class="btn btn-sm btn-primary">Voir</a></td>
+            <td><a href="detail.php?ref=VP-003" class="btn btn-sm btn-primary">Voir</a></td>
           </tr>
           <tr>
             <td>VP-004</td>
             <td>Clavier</td>
             <td><span class="badge text-bg-success">Disponible</span></td>
-            <td><a href="detail.html?ref=VP-004" class="btn btn-sm btn-primary">Voir</a></td>
+            <td><a href="detail.php?ref=VP-004" class="btn btn-sm btn-primary">Voir</a></td>
           </tr>
         </tbody>
         

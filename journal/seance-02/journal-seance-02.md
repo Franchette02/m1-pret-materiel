@@ -4,12 +4,12 @@
 |---|---|
 | **Numéro ETU** | ETU001785|
 | **Nom et prénom** | MALALATINA Franchette |
-| **Date** | |
+| **Date** | 24/12/2026|
 | **Durée réelle** | |
-| **Dépôt public** | |
+| **Dépôt public** |https://github.com/Franchette02/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
 | **Dernier commit** | |
-| **Système et version de PHP** | |
+| **Système et version de PHP** | Windows, php version 8.3 |
 
 ---
 
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☒ | ☐ | ☐ |
+| Requêtes préparées | ☐ | ☒ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☒ | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | ☒ | ☐ | ☐ |
 
 ---
 
@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 14:05| 1 | Complété schema.sql,inc/db.php, init.php , exécuté php init.php deux fois |Ne pas savoir quelles constantes PDO mettre dans les trous de inc/db.php | Je fais la recherche et je fais PDO::ERRMODE_EXCEPTION (erreurs explicites) et PDO::FETCH_ASSOC (tableaux associatifs)|
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -42,8 +42,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 ### Questions posées par le TP
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
-
-> Réponse :
+```text
+> Réponse : La première exécution crée le fichier data/pret.sqlite, les tables et les 4 équipements de départ ; la seconde exécution affiche le même message sans erreur et remet tout à zéro sans doublon grâce à DROP TABLE IF EXISTS dans schema.sql.
+ERRMODE_EXCEPTION affiche les erreurs SQL au lieu de les cacher. 
+Le fichier .sqlite n'est pas versionné car c'est une base locale générée à partir de schema.sql et init.php
+```
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
