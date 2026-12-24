@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 14:05| 1 | Complété schema.sql,inc/db.php, init.php , exécuté php init.php deux fois |Ne pas savoir quelles constantes PDO mettre dans les trous de inc/db.php | Je fais la recherche et je fais PDO::ERRMODE_EXCEPTION (erreurs explicites) et PDO::FETCH_ASSOC (tableaux associatifs)|
-| | 2 | | | |
+| | 2 |Transformé liste.php pour lire les équipements depuis SQLite avec PDO | Affichage propre lorsque la liste est vide | Ajout d'une condition empty() dans tbody
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -49,8 +49,11 @@ Le fichier .sqlite n'est pas versionné car c'est une base locale générée à 
 ```
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
+```text
+> Réponse : <?= ... ?> est simplement un raccourci syntaxique pour <?php echo ... ?>
 
-> Réponse :
+`(int)` devant `$eq['id']` parce que (int) transforme la valeur en nombre entier pour éviter du texte ou d'autres caractères dans l'URL
+```
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
