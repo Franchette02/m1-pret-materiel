@@ -35,8 +35,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:55| 2 |Transformé liste.php pour lire les équipements depuis SQLite avec PDO | Affichage propre lorsque la liste est vide | Ajout d'une condition empty() dans tbody
 |18:05 | 3 |Réalisation des exigences du cahier des charges sur formulaire.php et tests | Échec de l'insertion à cause de date_retour (:date_retour dans $sqlInsert au lieu de date_retour_prevue)| Modification de :date_retour en :date_retour_prevue|
 | | 4 |Implémentation de detail.php | | |
-| 13:55| 5 | Création de inc/header.php et inc/footer.php; factorisation de liste.php, formulaire.php et detail.php avec include,| | |
-| | 6 | | | |
+| | 5 | Création de inc/header.php et inc/footer.php; factorisation de liste.php, formulaire.php et detail.php avec include,| | |
+| | 6 | Ajout d'un champ GET q dans liste.php (test SQLi concaténé vs préparé) et test XSS sur emprunteur dans detail.php| pourquoi %' OR '1'='1 affichait toute la liste au lieu de 0 ligne| Vérification de la requête LIKE '%%' OR '1'='1%' (OR vrai sur LIKE '%%'), puis correction avec prepare / execute et remise de e() |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -68,7 +68,7 @@ Partager des variables comme $title et $pageActive sans contrat explicite est fr
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Non, une requête préparée ne suffit pas à elle seule à protéger l'application : elle empêche l'injection SQL en séparant la requête de ses paramètres, mais ne bloque pas le XSS lors de l'affichage HTML. L'échappement HTML et la requête préparée ne sont pas interchangeables : ils protègent deux couches différentes (la base de données pour les requêtes préparées, le rendu navigateur pour htmlspecialchars / e())
 
 ---
 
@@ -89,19 +89,29 @@ Partager des variables comme $title et $pageActive sans contrat explicite est fr
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
+- **Recherche normale** (valeur saisie et résultat) : 
+```text
+Valeur saisie: Ras ; 
+Resultat: Raspberry Pi 4 est uniquement l'équipement correspondant
+```
+
+- **Recherche `' OR '1'='1`** : 
+```text 
+requête obtenue : SELECT * FROM equipements WHERE designation LIKE '%%' OR '1'='1%' ORDER BY reference
+résultat affiché : affichage de tous les équipements 
+explication : la concaténation ferme la chaîne LIKE et ajoute un OR évalué comme vrai sur LIKE '%%', modifiant la logique de la clause WHERE
+```
+- **Correction appliquée** (copiez la ligne de code) : $stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference'); $stmt->execute([':q' => '%' . $q . '%']);
+- **Résultat après correction** : %' OR '1'='1 est cherché comme un simple texte, sans modifier la requête SQL ni afficher toute la liste.
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : <strong><?= $pret['emprunteur'] ?></strong>
+- **Valeur enregistrée** : <script>alert('XSS')</script>
+- **Comportement observé dans la page** : exécution du script côté navigateur (alert XSS) lors de l'ouverture de detail.php
+- **Explication** : sans échappement HTML, la chaîne saisie est insérée brute dans le DOM et interprétée comme du code JavaScript
+- **Correction appliquée et résultat** : <strong><?= e($pret['emprunteur']) ?></strong> ; ; après rechargement, la boîte alert n'apparaît plus et la chaîne s'affiche
 
 ---
 
