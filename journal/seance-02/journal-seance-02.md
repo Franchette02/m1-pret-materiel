@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | | 4 |Implémentation de detail.php | | |
 | | 5 | Création de inc/header.php et inc/footer.php; factorisation de liste.php, formulaire.php et detail.php avec include,| | |
 | | 6 | Ajout d'un champ GET q dans liste.php (test SQLi concaténé vs préparé) et test XSS sur emprunteur dans detail.php| pourquoi %' OR '1'='1 affichait toute la liste au lieu de 0 ligne| Vérification de la requête LIKE '%%' OR '1'='1%' (OR vrai sur LIKE '%%'), puis correction avec prepare / execute et remise de e() |
-| | 7 | | | |
+| | 7 | Implémentation du Défi A : ajout du bouton « Enregistrer le retour » en POST dans detail.php et création de retour.php| | |
 
 ### Questions posées par le TP
 
@@ -155,9 +155,14 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
+- **Défi choisi** (A, B, C ou D) : A. Retour de prêt
 - **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-02/captures/`) :
+```text 
+Ajout de id dans $stmtPrets (detail.php) et d'un bouton POST « Enregistrer le retour » (pret_id, equipement_id) sur les prêts en cours.
+
+Création de retour.php : accepte uniquement POST (405 sinon), valide les IDs, met à jour prets et equipements dans une transaction PDO (beginTransaction / commit / rollBack), puis redirige vers detail.php?id=....
+```
+- **Résultat** (captures dans `journal/seance-02/captures/`) : après clic sur « Enregistrer le retour », la page detail.php se recharge avec la date de retour du jour (rendu le ...) et l'état repasse à Disponible. Un accès direct en GET sur retour.php renvoie bien 405 Méthode non autorisée
 - **Limites constatées** :
 
 ---

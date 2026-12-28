@@ -26,14 +26,16 @@
 
   if ($equipement) {
     $stmtPrets = $pdo->prepare(
-        'SELECT emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques
-         FROM prets
-         WHERE equipement_id = :id
-         ORDER BY date_sortie DESC, id DESC'
-    );
+      'SELECT id, emprunteur, email, date_sortie, date_retour_prevue, date_retour_effective, remarques
+       FROM prets
+       WHERE equipement_id = :id
+       ORDER BY date_sortie DESC, id DESC'
+  );
+
     $stmtPrets->execute([':id' => $id]);
     $prets = $stmtPrets->fetchAll();
   }
+
   $badgeClass = match ($equipement['etat'] ?? '') {
     'Disponible' => 'text-bg-success',
     'Prêté'      => 'text-bg-warning',
@@ -86,9 +88,17 @@ include __DIR__ . '/inc/header.php';
                 · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?>
                 <?php if (!empty($pret['date_retour_effective'])): ?>
                   · rendu le <strong><?= e($pret['date_retour_effective']) ?></strong>
+                <!-- defi  -->
                 <?php else: ?>
                   · <em>en cours</em>
+                  <form method="post" action="retour.php" class="d-inline ms-2">
+                    <input type="hidden" name="pret_id" value="<?= (int) $pret['id'] ?>">
+                    <input type="hidden" name="equipement_id" value="<?= (int) $equipement['id'] ?>">
+                    <button type="submit" class="btn btn-sm btn-outline-success">Enregistrer le retour</button>
+                  </form>
                 <?php endif; ?>
+
+                <!--  -->
                 <?php if (!empty($pret['remarques'])): ?>
                   <div class="small text-body-secondary mt-1"><?= e($pret['remarques']) ?></div>
                 <?php endif; ?>
