@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU001785|
 | **Nom et prénom** | MALALATINA Franchette |
-| **Date** | 24/12/2026|
+| **Date** | 28/12/2026|
 | **Durée réelle** | |
 | **Dépôt public** |https://github.com/Franchette02/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 14:55| 2 |Transformé liste.php pour lire les équipements depuis SQLite avec PDO | Affichage propre lorsque la liste est vide | Ajout d'une condition empty() dans tbody
 |18:05 | 3 |Réalisation des exigences du cahier des charges sur formulaire.php et tests | Échec de l'insertion à cause de date_retour (:date_retour dans $sqlInsert au lieu de date_retour_prevue)| Modification de :date_retour en :date_retour_prevue|
 | | 4 |Implémentation de detail.php | | |
-| | 5 | | | |
+| 13:55| 5 | Création de inc/header.php et inc/footer.php; factorisation de liste.php, formulaire.php et detail.php avec include,| | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -60,8 +60,11 @@ Le fichier .sqlite n'est pas versionné car c'est une base locale générée à 
 > Réponse : À l'actualisation (F5) après l'enregistrement, le navigateur recharge simplement liste.php sans renvoyer le formulaire ni créer de doublon dans prets.
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
-
-> Réponse :
+```text
+> Réponse : Avant la factorisation, 28 lignes d'en-tête/navigation et 9 lignes de pied de page étaient répétées sur chaque page.
+"include" émet un warning et laisse le script continuer si le fichier est absent, alors que "require" lève une erreur fatale  et stop l'exécution.
+Partager des variables comme $title et $pageActive sans contrat explicite est fragile
+```
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
