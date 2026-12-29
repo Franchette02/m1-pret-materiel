@@ -92,7 +92,7 @@ Partager des variables comme $title et $pageActive sans contrat explicite est fr
 - **Requête avec concaténation** (copiez la ligne de code) : $sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";
 - **Recherche normale** (valeur saisie et résultat) : 
 ```text
-Valeur saisie: Ras ; 
+Valeur saisie: "Ras" 
 Resultat: Raspberry Pi 4 est uniquement l'équipement correspondant
 ```
 
@@ -117,29 +117,27 @@ explication : la concaténation ferme la chaîne LIKE et ajoute un OR évalué c
 
 ## 5. Journal IA
 
-Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 3 Formulaire d'emprunt
+- **Essai seul avant le prompt** : implémentation du formulaire et tests, puis blocage sur l'échec d'insertion lors de l'enregistrement d'un prêt
+- **Prompt envoyé** : pourquoi l'insertion échoue dans $sqlInsert sur formulaire.php
+- **Réponse retenue** : remplacer :date_retour par :date_retour_prevue pour correspondre au nom de colonne date_retour_prevue
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** : faire des tests du formulaire
+- **Apprentissage** : une faute de frappe sur un paramètre nommé de requête préparée suffit à faire échouer l'insertion même si les champs du formulaire sont valides
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
-- **Réponse rejetée ou modifiée** :
-- **Vérification effectuée** :
-- **Apprentissage** :
+- **Partie / niveau** : Partie 7 · Défi A 
+- **Essai seul avant le prompt** (durée, résultat) : lecture de detail.php pour repérer l'historique des prêts et la logique de mise à jour
+- **Prompt envoyé** : Quelle démarche suivre pour enregistrer un retour de prêt en POST avec transaction PDO et redirection ?
+- **Réponse retenue** (résumé) : ajouter id dans $stmtPrets, formulaire POST sur les prêts en cours, création de retour.php avec contrôle 405, transaction PDO (beginTransaction / commit / rollBack) et redirection PRG. 
+- **Réponse rejetée ou modifiée**, avec la raison :
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : clic sur « Enregistrer le retour » dans le navigateur puis accès direct en GET sur retour.php pour vérifier le statut 405
+- **Apprentissage** (une phrase, avec vos mots) : Une transaction PDO fait que la clôture du prêt et le retour de l'équipement en « Disponible » réussissent ensemble ou s'annulent tous les deux en cas d'erreur.
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+
 
 ---
 
@@ -171,51 +169,53 @@ Création de retour.php : accepte uniquement POST (405 sinon), valide les IDs, m
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET passe les données dans l'URL (il sert par exemple à charger un équipement sur detail.php?id=...dans l'application)
+POST envoie les données dans le corps de la requête (par exemple: pour enregistrer le retour via retour.php)
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Parce qu'elle sépare la requête SQL des données saisies, ce qui empêche l'injection SQL
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Il convertit les caractères spéciaux en entités HTML pour éviter la faille XSS
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour éviter d'enregistrer deux fois en faisant l'actualisation par F5
 
 **5. Différence entre `include` et `require`**
 
-> 
+> include émet un avertissement et continue, alors que require déclenche une erreur fatale et arrête le script
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Répétition de la logique et de l'affichage entre les pages.
+Dépendance implicite aux variables préparées avant include ($title, $pageActive, classes de badge), ce qui rend les oublis faciles.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : la différence entre protection SQL (requêtes préparées) et protection HTML
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 50%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1.Le match des couleurs de badges est copié dans detail.php et liste.php
+  2.Les transactions PDO (beginTransaction / commit / rollBack) sont répétées dans formulaire.php et retour.php
+  3.liste.php affiche $badge sans e() (contrairement à detail.php), et les pages comptent sur des variables posées avant include
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☒ | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | ☒ | ☐ |
 | Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Traitement d'un formulaire POST | ☐ | ☐ | ☒ | ☐ |
+| Échappement et failles XSS | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
